@@ -1,4 +1,5 @@
 import os
+import sys
 import threading
 import tkinter as tk
 from bisect import bisect_right
@@ -49,7 +50,9 @@ def make_ghost_button(parent, text, command, width=96):
         text_color_disabled=TEXT_DIM, hover_color=CARD_BG, command=command,
         state="disabled",
     )
-
+def resource_path(relative_path: str) -> str:
+    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base_path, relative_path)
 
 class SVTApp(ctk.CTk):
     def __init__(self):
@@ -91,6 +94,11 @@ class SVTApp(ctk.CTk):
         self.refresh_views()
         self.setup_shortcuts()
         self.poll_playback()
+
+        icon_file = resource_path("icon.ico")
+        if os.path.exists(icon_file):
+            self.iconbitmap(icon_file)
+            self.after(200, lambda p=icon_file: self.iconbitmap(p))
 
     # ------------------------------------------------------------ lifecycle
     def _cleanup_audio_file(self, path=None):
@@ -916,6 +924,7 @@ class SVTApp(ctk.CTk):
             chip = ctk.CTkLabel(self.chips_frame, text=f"  {kw.title()}  ", height=30, corner_radius=15,
                                 fg_color="#0B2A38", text_color=ACCENT_CYAN, font=ctk.CTkFont(size=13, weight="bold"))
             chip.grid(row=i // 5, column=i % 5, padx=(0, 8), pady=(0, 8), sticky="w")
+
 
 
 if __name__ == "__main__":
