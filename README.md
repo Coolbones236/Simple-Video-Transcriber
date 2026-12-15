@@ -55,4 +55,4 @@ SVT-Studio/
 
 ## 📄 License & Terms 
 
-SVT Studio is distributed under custom terms allowing free personal use while restricting modification and redistribution. See the full [LICENSE](/END USER LICENSE AGREEMENT (EULA).md) file for details.
+SVT Studio is distributed under custom terms allowing free personal use while restricting modification and redistribution. See the full [LICENSE](/License.md) file for details.
